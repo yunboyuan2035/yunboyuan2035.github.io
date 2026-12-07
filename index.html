@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>林深 · 在喧嚣里留一处安静</title>
+  <meta name="description" content="林深的个人主页：关于设计、代码与日常的安静记录。">
+  <meta name="theme-color" content="#f6f4ef">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233f6b58'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='%23f7f4ee'%3E林%3C/text%3E%3C/svg%3E">
+  <style>/* =========================================================
+   林深 · 个人主页
+   1. Design tokens
+   2. Base
+   3. Header
+   4. Hero & Carousel
+   5. Articles & Sidebar
+   6. Footer
+   7. Utilities & Motion
+   8. Responsive
+   ========================================================= */
+
+/* 1. Design tokens --------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --bg: #f6f4ef;
+  --bg-soft: #efebe3;
+  --surface: #fbfaf7;
+  --surface-2: #f2efe8;
+  --text: #1b1a17;
+  --text-soft: #45423c;
+  --muted: #7c766b;
+  --line: rgba(27, 26, 23, 0.1);
+  --line-strong: rgba(27, 26, 23, 0.2);
+  --accent: #3f6b58;
+  --accent-strong: #315445;
+  --accent-soft: rgba(63, 107, 88, 0.08);
+  --on-accent: #f7f4ee;
+  --header-bg: rgba(246, 244, 239, 0.82);
+  --shadow-sm: 0 1px 2px rgba(30, 27, 22, 0.04);
+  --shadow-md: 0 26px 52px -34px rgba(30, 27, 22, 0.4);
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --container: 1180px;
+  --header-h: 76px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #121211;
+  --bg-soft: #171716;
+  --surface: #1a1a18;
+  --surface-2: #21211f;
+  --text: #ece9e2;
+  --text-soft: #c8c4ba;
+  --muted: #928d82;
+  --line: rgba(236, 233, 226, 0.1);
+  --line-strong: rgba(236, 233, 226, 0.22);
+  --accent: #93bda8;
+  --accent-strong: #b1d2c1;
+  --accent-soft: rgba(147, 189, 168, 0.1);
+  --on-accent: #14201a;
+  --header-bg: rgba(18, 18, 17, 0.8);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 26px 52px -30px rgba(0, 0, 0, 0.75);
+}
+
+/* 2. Base ------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: min(var(--container), 100% - clamp(36px, 7vw, 96px));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+  transform: translateY(-160%);
+  transition: transform 0.25s var(--ease);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 150;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+/* 3. Header ----------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  height: var(--header-h);
+  border-bottom: 1px solid transparent;
+  transition: height 0.35s var(--ease), background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease), backdrop-filter 0.35s var(--ease);
+}
+
+.site-header.is-scrolled {
+  height: 68px;
+  background: var(--header-bg);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.brand-dot {
+  color: var(--accent);
+}
+
+.brand-en {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  color: var(--muted);
+  transform: translateY(-1px);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  margin-left: auto;
+}
+
+.nav-link {
+  position: relative;
+  padding: 6px 0;
+  font-size: 14.5px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  transition: color 0.25s var(--ease);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--text);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text-soft);
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
+    background-color 0.25s var(--ease), transform 0.3s var(--ease);
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: rotate(12deg);
+}
+
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+.menu-toggle {
+  display: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--text);
+}
+
+.menu-toggle span {
+  display: block;
+  width: 17px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.3s var(--ease);
+}
+
+.menu-toggle span + span {
+  margin-top: 5px;
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+/* 4. Hero & Carousel -------------------------------------- */
+.hero {
+  position: relative;
+  padding: clamp(46px, 7vw, 88px) 0 clamp(48px, 7vw, 88px);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -22%;
+  right: -12%;
+  width: min(780px, 68vw);
+  height: min(780px, 68vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft), transparent 68%);
+  pointer-events: none;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-head {
+  max-width: 780px;
+  margin-bottom: clamp(38px, 5vw, 58px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero-title {
+  margin: 20px 0 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 5.6vw, 66px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.hero-title .accent {
+  color: var(--accent);
+}
+
+.hero-desc {
+  max-width: 540px;
+  font-size: clamp(14.5px, 1.4vw, 16.5px);
+  line-height: 1.95;
+  color: var(--muted);
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: grid;
+}
+
+.slide {
+  position: relative;
+  grid-area: 1 / 1;
+  min-height: 392px;
+  padding: clamp(30px, 4.6vw, 60px) clamp(26px, 5vw, 64px)
+    clamp(94px, 8vw, 112px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  background: var(--surface);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease),
+    visibility 0.65s;
+}
+
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 120% at 100% 0%, var(--tint) 0%, transparent 58%),
+    radial-gradient(55% 75% at 88% 100%, var(--tint) 0%, transparent 62%);
+  pointer-events: none;
+}
+
+.slide::after {
+  content: attr(data-num);
+  position: absolute;
+  right: clamp(18px, 4vw, 56px);
+  bottom: clamp(58px, 7vw, 76px);
+  font-family: var(--font-serif);
+  font-size: clamp(130px, 19vw, 240px);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  opacity: 0.08;
+  pointer-events: none;
+  user-select: none;
+}
+
+.slide--1 {
+  --tint: rgba(63, 107, 88, 0.16);
+}
+
+.slide--2 {
+  --tint: rgba(168, 111, 78, 0.15);
+}
+
+.slide--3 {
+  --tint: rgba(87, 106, 148, 0.15);
+}
+
+[data-theme="dark"] .slide--1 {
+  --tint: rgba(147, 189, 168, 0.13);
+}
+
+[data-theme="dark"] .slide--2 {
+  --tint: rgba(199, 141, 106, 0.12);
+}
+
+[data-theme="dark"] .slide--3 {
+  --tint: rgba(133, 153, 204, 0.12);
+}
+
+.slide-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.slide-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.slide-kicker::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+}
+
+.slide-title {
+  margin: 16px 0 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.6vw, 43px);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: 0.005em;
+}
+
+.slide-excerpt {
+  max-width: 530px;
+  margin-bottom: 26px;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--text-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.slide-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.meta-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.slide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 10px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: 13px;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.slide-link svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.35s var(--ease);
+}
+
+.slide-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.slide-link:hover svg {
+  transform: translateX(4px);
+}
+
+.carousel-controls {
+  position: absolute;
+  right: clamp(26px, 5vw, 64px);
+  bottom: clamp(22px, 3.2vw, 32px);
+  left: clamp(26px, 5vw, 64px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.carousel-controls > * {
+  pointer-events: auto;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: width 0.35s var(--ease), background-color 0.35s var(--ease);
+}
+
+.dot:hover {
+  background: var(--muted);
+}
+
+.dot.is-active {
+  width: 26px;
+  background: var(--accent);
+}
+
+.carousel-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carousel-counter {
+  margin-right: 6px;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.arrow-btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--text-soft);
+  background: var(--surface);
+  transition: color 0.25s var(--ease), background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.arrow-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.arrow-btn:hover {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.arrow-btn:active {
+  transform: scale(0.94);
+}
+
+/* 5. Articles & Sidebar ----------------------------------- */
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: clamp(38px, 5vw, 68px);
+  align-items: start;
+  padding-bottom: clamp(70px, 9vw, 120px);
+}
+
+.main-col {
+  min-width: 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(25px, 2.6vw, 32px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.section-count {
+  padding-bottom: 5px;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 22px;
+}
+
+.post-card {
+  position: relative;
+  padding: clamp(22px, 2.8vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: transform 0.4s var(--ease), border-color 0.35s var(--ease),
+    box-shadow 0.4s var(--ease), background-color 0.35s var(--ease);
+}
+
+.post-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+  box-shadow: var(--shadow-md);
+}
+
+.post-card[hidden] {
+  display: none;
+}
+
+.post-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.post-cat {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.post-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.post-views svg {
+  width: 14px;
+  height: 14px;
+}
+
+.post-title {
+  margin: 15px 0 9px;
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.1vw, 25px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+
+.post-title a {
+  transition: color 0.25s var(--ease);
+}
+
+.post-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.post-card:hover .post-title a {
+  color: var(--accent);
+}
+
+.post-title a:focus-visible {
+  outline: none;
+}
+
+.post-title a:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.post-excerpt {
+  max-width: 94%;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.post-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 17px;
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  color: var(--text-soft);
+  transition: color 0.25s var(--ease);
+}
+
+.post-more svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.35s var(--ease);
+}
+
+.post-card:hover .post-more {
+  color: var(--accent);
+}
+
+.post-card:hover .post-more svg {
+  transform: translateX(5px);
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 56px 24px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state svg {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+
+.empty-state p {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--text);
+}
+
+.empty-state span {
+  font-size: 13px;
+}
+
+.reset-btn {
+  margin-top: 16px;
+  padding: 9px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
+    background-color 0.25s var(--ease);
+}
+
+.reset-btn:hover {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Sidebar */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.side-card {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: border-color 0.3s var(--ease), background-color 0.35s var(--ease);
+}
+
+.side-card:hover {
+  border-color: var(--line-strong);
+}
+
+.profile {
+  background:
+    radial-gradient(90% 80% at 100% 0%, var(--accent-soft), transparent 60%),
+    var(--surface);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #709b85, #33584a 72%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 12px 24px -14px rgba(40, 74, 60, 0.85);
+  color: #f5f2ea;
+  font-family: var(--font-serif);
+  font-size: 29px;
+  line-height: 1;
+}
+
+.profile-head {
+  margin-bottom: 12px;
+}
+
+.profile-name {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.profile-role {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.profile-bio {
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.profile-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.socials {
+  display: flex;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.social-link {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
+    background-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.social-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+.social-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.side-title {
+  margin-bottom: 16px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box > svg {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  width: 15px;
+  height: 15px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 11px 38px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-clear {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--muted);
+  transform: translateY(-50%);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.search-clear svg {
+  width: 13px;
+  height: 13px;
+}
+
+.search-clear:hover {
+  color: var(--text);
+  background: var(--line);
+}
+
+.search-clear.is-visible {
+  display: grid;
+}
+
+.search-hint {
+  margin-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.search-hint.is-active {
+  color: var(--accent);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: var(--text-soft);
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
+    background-color 0.25s var(--ease);
+}
+
+.tag:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.tag.is-active {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.tag-count {
+  margin-left: 4px;
+  font-size: 10.5px;
+  opacity: 0.6;
+}
+
+.popular-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.popular-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.popular-rank {
+  flex-shrink: 0;
+  padding-top: 1px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+.popular-title {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-soft);
+  transition: color 0.25s var(--ease);
+}
+
+.popular-meta {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.popular-item:hover .popular-title {
+  color: var(--accent);
+}
+
+/* 6. Footer ----------------------------------------------- */
+.site-footer {
+  position: relative;
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: 55%;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft), transparent 68%);
+  pointer-events: none;
+}
+
+.site-footer .container {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: clamp(36px, 6vw, 90px);
+  padding: clamp(56px, 8vw, 92px) 0 clamp(40px, 6vw, 64px);
+}
+
+.footer-lead {
+  max-width: 560px;
+}
+
+.footer-title {
+  margin: 16px 0 26px;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.3vw, 40px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.footer-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 14.5px;
+  letter-spacing: 0.03em;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.footer-mail svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.3s var(--ease);
+}
+
+.footer-mail:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.footer-mail:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.footer-links {
+  display: flex;
+  gap: clamp(36px, 5vw, 70px);
+  padding-top: 8px;
+}
+
+.footer-col {
+  min-width: 84px;
+}
+
+.footer-col h3 {
+  margin-bottom: 15px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.footer-col a {
+  display: block;
+  padding: 4px 0;
+  font-size: 13.5px;
+  color: var(--text-soft);
+  transition: color 0.2s var(--ease), transform 0.25s var(--ease);
+}
+
+.footer-col a:hover {
+  color: var(--accent);
+  transform: translateX(3px);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px 0 28px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-soft);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease),
+    visibility 0.3s, color 0.25s var(--ease), background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+
+.to-top svg {
+  width: 17px;
+  height: 17px;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.to-top:hover {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* 7. Utilities & Motion ----------------------------------- */
+.reveal {
+  opacity: 0;
+}
+
+.reveal.in-view {
+  animation: reveal-up 0.8s var(--ease) both;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+#home,
+#articles,
+#about,
+#search,
+#tags,
+#popular,
+#contact,
+.post-card {
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--bg);
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* 8. Responsive ------------------------------------------- */
+@media (max-width: 1024px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .profile {
+    grid-column: 1 / -1;
+  }
+
+  .profile-bio {
+    max-width: 56ch;
+  }
+
+  #popular {
+    grid-column: 1 / -1;
+  }
+
+  .popular-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 32px;
+  }
+}
+
+@media (max-width: 860px) {
+  .nav {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    margin-left: 0;
+    padding: 9px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease),
+      visibility 0.25s;
+  }
+
+  .nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-link {
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 40px;
+  }
+
+  .slide {
+    min-height: 0;
+  }
+
+  .slide::after {
+    font-size: clamp(110px, 26vw, 180px);
+    bottom: 74px;
+    opacity: 0.07;
+  }
+
+  .post-excerpt {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .footer-top {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .footer-links {
+    padding-top: 0;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .profile {
+    grid-column: auto;
+  }
+
+  #popular {
+    grid-column: auto;
+  }
+
+  .popular-list {
+    grid-template-columns: 1fr;
+  }
+
+  .slide-excerpt {
+    -webkit-line-clamp: 3;
+  }
+
+  .slide-link {
+    margin-left: 0;
+  }
+
+  .carousel-counter {
+    display: none;
+  }
+
+  .post-views {
+    margin-left: 0;
+  }
+
+  .to-top {
+    right: 18px;
+    bottom: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-en {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: clamp(29px, 8.2vw, 38px);
+    line-height: 1.3;
+  }
+
+  .slide {
+    padding-bottom: 92px;
+  }
+
+  .slide::after {
+    display: none;
+  }
+
+  .slide-meta {
+    gap: 10px;
+  }
+
+  .section-head {
+    align-items: center;
+  }
+
+  .footer-links {
+    gap: 36px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    translate: none !important;
+    animation: none !important;
+  }
+}
+</style>
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('linshen-theme');
+        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#articles">跳到文章列表</a>
+
+  <div class="progress-bar" id="progressBar" aria-hidden="true" style="transform: scaleX(1);"></div>
+
+  <header class="site-header is-scrolled" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="林深 · 回到首页">
+        <span class="brand-name">主页<span class="brand-dot">.</span></span>
+        <span class="brand-en">LINSHEN</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a class="nav-link" href="#home">首页</a>
+        <a class="nav-link" href="#articles">文章</a>
+        <a class="nav-link" href="#about">关于</a>
+        <a class="nav-link is-active" href="#contact" aria-current="page">联系</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换到深色模式" title="切换到深色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-controls="nav" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-head">
+          <p class="eyebrow reveal in-view">写作 · 设计 · 生活</p>
+          <h1 class="hero-title reveal in-view" style="--delay: .06s">
+            在喧嚣里，<br>留一处<span class="accent">安静</span>的角落。
+          </h1>
+          <p class="hero-desc reveal in-view" style="--delay: .12s;">
+            你好，我是独立写作者与界面设计爱好者，在这里记录关于设计、代码与日常的微小发现。
+          </p>
+        </div>
+
+        <!-- Carousel -->
+        <div class="carousel reveal in-view" id="carousel" style="--delay: .18s" aria-roledescription="carousel" aria-label="编辑推荐">
+          <div class="carousel-track">
+            <article class="slide slide--1 is-active" data-num="01" aria-roledescription="slide" aria-label="1 / 3" aria-hidden="false">
+              <div class="slide-content">
+                <p class="slide-kicker">编辑推荐 · 设计</p>
+                <h2 class="slide-title">留白，是界面里最奢侈的呼吸</h2>
+                <p class="slide-excerpt">信息越拥挤，克制就越珍贵。聊聊那些没有被画出来的部分，如何决定了一个页面的气质。</p>
+                <div class="slide-meta">
+                  <span>2026.11.28</span>
+                  <span class="meta-dot" aria-hidden="true"></span>
+                  <span>8 分钟阅读</span>
+                  <a class="slide-link" href="#article-1">阅读全文
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="slide slide--2" data-num="02" aria-roledescription="slide" aria-label="2 / 3" aria-hidden="true">
+              <div class="slide-content">
+                <p class="slide-kicker">编辑推荐 · 前端</p>
+                <h2 class="slide-title">用克制的动效，讲述页面的情绪</h2>
+                <p class="slide-excerpt">好的动效不是炫技，而是让界面拥有呼吸与节奏。从缓动曲线到入场顺序，一次温和的实践记录。</p>
+                <div class="slide-meta">
+                  <span>2026.11.16</span>
+                  <span class="meta-dot" aria-hidden="true"></span>
+                  <span>6 分钟阅读</span>
+                  <a class="slide-link" href="#article-2" tabindex="-1">阅读全文
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="slide slide--3" data-num="03" aria-roledescription="slide" aria-label="3 / 3" aria-hidden="true">
+              <div class="slide-content">
+                <p class="slide-kicker">编辑推荐 · 生活</p>
+                <h2 class="slide-title">在城市的缝隙里，收集缓慢的光</h2>
+                <p class="slide-excerpt">傍晚六点的旧巷、窗台上的猫、便利店的热气——那些让时间慢下来的瞬间，值得被认真记下。</p>
+                <div class="slide-meta">
+                  <span>2026.11.02</span>
+                  <span class="meta-dot" aria-hidden="true"></span>
+                  <span>5 分钟阅读</span>
+                  <a class="slide-link" href="#article-3" tabindex="-1">阅读全文
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="carousel-controls">
+            <div class="dots" id="carouselDots" role="group" aria-label="选择推荐内容">
+              <button class="dot is-active" type="button" data-slide-to="0" aria-label="第 1 张" aria-current="true"></button>
+              <button class="dot" type="button" data-slide-to="1" aria-label="第 2 张" aria-current="false"></button>
+              <button class="dot" type="button" data-slide-to="2" aria-label="第 3 张" aria-current="false"></button>
+            </div>
+            <div class="carousel-nav">
+              <span class="carousel-counter"><span id="slideCurrent">01</span> / <span id="slideTotal">03</span></span>
+              <button class="arrow-btn" type="button" data-prev="" aria-label="上一张">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+              </button>
+              <button class="arrow-btn" type="button" data-next="" aria-label="下一张">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Articles + Sidebar -->
+    <section class="content container" id="articles">
+      <div class="main-col">
+        <div class="section-head reveal in-view">
+          <div>
+            <h2 class="section-title">最新文章</h2>
+          </div>
+          <p class="section-count" id="articleCount">共 6 篇文章</p>
+        </div>
+
+        <div class="post-list" id="postList">
+          <article class="post-card reveal in-view" id="article-1" data-category="设计" style="--delay: .02s">
+            <div class="post-top">
+              <span class="post-cat">设计</span>
+              <time datetime="2026-11-28">2026.11.28</time>
+              <span class="post-views">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="2.6"></circle></svg>
+                2.4k
+              </span>
+            </div>
+            <h3 class="post-title"><a href="#article-1">留白，是界面里最奢侈的呼吸</a></h3>
+            <p class="post-excerpt">从排版密度到视觉层级，留白从来不是「空」，而是让内容得以呼吸的结构。分享几个我在实际项目里反复验证的原则。</p>
+            <span class="post-more">阅读全文
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </span>
+          </article>
+
+          <article class="post-card reveal in-view" id="article-2" data-category="前端" style="--delay: .06s">
+            <div class="post-top">
+              <span class="post-cat">前端</span>
+              <time datetime="2026-11-16">2026.11.16</time>
+              <span class="post-views">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="2.6"></circle></svg>
+                1.8k
+              </span>
+            </div>
+            <h3 class="post-title"><a href="#article-2">用克制的动效，讲述页面的情绪</a></h3>
+            <p class="post-excerpt">动效的意义不在于让页面「动起来」，而在于让用户感知状态的变化。记录一组轻量、自然、不打扰的交互细节。</p>
+            <span class="post-more">阅读全文
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </span>
+          </article>
+
+          <article class="post-card reveal in-view" id="article-3" data-category="生活" style="--delay: .1s">
+            <div class="post-top">
+              <span class="post-cat">生活</span>
+              <time datetime="2026-11-02">2026.11.02</time>
+              <span class="post-views">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="2.6"></circle></svg>
+                3.1k
+              </span>
+            </div>
+            <h3 class="post-title"><a href="#article-3">在城市的缝隙里，收集缓慢的光</a></h3>
+            <p class="post-excerpt">我开始用散步丈量居住的城市，也在其中重新学习观察。原来日常并不缺少诗意，只是我们走得太快。</p>
+            <span class="post-more">阅读全文
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </span>
+          </article>
+
+          <article class="post-card reveal in-view" id="article-4" data-category="阅读" style="--delay: .14s">
+            <div class="post-top">
+              <span class="post-cat">阅读</span>
+              <time datetime="2026-10-21">2026.10.21</time>
+              <span class="post-views">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="2.6"></circle></svg>
+                1.2k
+              </span>
+            </div>
+            <h3 class="post-title"><a href="#article-4">我的 2026 阅读清单：十二本慢书</a></h3>
+            <p class="post-excerpt">不追榜单，也不赶进度。这一年的十二本书，关于设计、自然、写作，以及如何与自己安静相处。</p>
+            <span class="post-more">阅读全文
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </span>
+          </article>
+
+          <article class="post-card reveal in-view" id="article-5" data-category="摄影" style="--delay: .18s">
+            <div class="post-top">
+              <span class="post-cat">摄影</span>
+              <time datetime="2026-10-09">2026.10.09</time>
+              <span class="post-views">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="2.6"></circle></svg>
+                968
+              </span>
+            </div>
+            <h3 class="post-title"><a href="#article-5">从一张照片开始，练习观察</a></h3>
+            <p class="post-excerpt">拍照教会我的，不是构图技巧，而是放慢脚步，认真看一束光如何落在旧墙上。</p>
+            <span class="post-more">阅读全文
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </span>
+          </article>
+
+          <article class="post-card reveal in-view" id="article-6" data-category="前端" style="--delay: .22s">
+            <div class="post-top">
+              <span class="post-cat">前端</span>
+              <time datetime="2026-09-27">2026.09.27</time>
+              <span class="post-views">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="2.6"></circle></svg>
+                1.5k
+              </span>
+            </div>
+            <h3 class="post-title"><a href="#article-6">独立开发者的极简工具箱</a></h3>
+            <p class="post-excerpt">不需要复杂的脚手架。一套够用的工具、一条稳定的发布流程，以及把注意力留给真正重要的部分。</p>
+            <span class="post-more">阅读全文
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </span>
+          </article>
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden="">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="M20 20l-3.6-3.6"></path>
+          </svg>
+          <p>没有找到匹配的文章</p>
+          <span>换一个关键词，或清除当前筛选条件。</span>
+          <button class="reset-btn" id="resetFilters" type="button">清除筛选</button>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar" aria-label="侧边栏">
+        <section class="side-card profile reveal in-view" id="about">
+          <div class="avatar" aria-hidden="true" style="font-weight: bold;">杨</div>
+          <div class="profile-head">
+            <h2 class="profile-name">林深</h2>
+            <p class="profile-role">独立写作者 · 界面设计</p>
+          </div>
+          <p class="profile-bio">写字、做设计，也写一点代码。相信克制是一种力量，记录日常里那些安静而确定的瞬间。</p>
+          <p class="profile-location">
+            <span class="status-dot" aria-hidden="true"></span>
+            杭州 · 中国
+          </p>
+          <div class="socials">
+            <a class="social-link" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5.1 5.1 0 0 0-.1-3.7s-1.2-.4-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1a5.1 5.1 0 0 0-.1 3.7A5.4 5.4 0 0 0 3.5 8.5c0 5.5 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"></path></svg>
+            </a>
+            <a class="social-link" href="mailto:hello@linshen.me" aria-label="发送邮件">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5 12 13l8.5-6.5"></path></svg>
+            </a>
+            <a class="social-link" href="#contact" aria-label="联系我">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1.2" fill="currentColor" stroke="none"></circle></svg>
+            </a>
+          </div>
+        </section>
+
+        <section class="side-card reveal in-view" id="search" style="--delay: .05s">
+          <h3 class="side-title">搜索</h3>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+            <label class="sr-only" for="searchInput">搜索文章</label>
+            <input class="search-input" id="searchInput" type="search" placeholder="搜索文章、分类…" autocomplete="off">
+            <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+            </button>
+          </div>
+          <p class="search-hint" id="searchHint">输入关键词，寻找你想读的内容。</p>
+        </section>
+
+        <section class="side-card reveal in-view" id="tags" style="--delay: .1s">
+          <h3 class="side-title">标签分类</h3>
+          <div class="tag-list" id="tagList">
+            <button class="tag is-active" type="button" data-filter="all" aria-pressed="true">全部<span class="tag-count">6</span></button>
+            <button class="tag" type="button" data-filter="设计" aria-pressed="false">设计<span class="tag-count">1</span></button>
+            <button class="tag" type="button" data-filter="前端" aria-pressed="false">前端<span class="tag-count">2</span></button>
+            <button class="tag" type="button" data-filter="生活" aria-pressed="false">生活<span class="tag-count">1</span></button>
+            <button class="tag" type="button" data-filter="阅读" aria-pressed="false">阅读<span class="tag-count">1</span></button>
+            <button class="tag" type="button" data-filter="摄影" aria-pressed="false">摄影<span class="tag-count">1</span></button>
+          </div>
+        </section>
+
+        <section class="side-card reveal in-view" id="popular" style="--delay: .15s">
+          <h3 class="side-title">热门文章</h3>
+          <div class="popular-list">
+            <a class="popular-item" href="#article-3">
+              <span class="popular-rank">01</span>
+              <span>
+                <span class="popular-title">在城市的缝隙里，收集缓慢的光</span>
+                <span class="popular-meta">3.1k 阅读 · 生活</span>
+              </span>
+            </a>
+            <a class="popular-item" href="#article-1">
+              <span class="popular-rank">02</span>
+              <span>
+                <span class="popular-title">留白，是界面里最奢侈的呼吸</span>
+                <span class="popular-meta">2.4k 阅读 · 设计</span>
+              </span>
+            </a>
+            <a class="popular-item" href="#article-2">
+              <span class="popular-rank">03</span>
+              <span>
+                <span class="popular-title">用克制的动效，讲述页面的情绪</span>
+                <span class="popular-meta">1.8k 阅读 · 前端</span>
+              </span>
+            </a>
+            <a class="popular-item" href="#article-6">
+              <span class="popular-rank">04</span>
+              <span>
+                <span class="popular-title">独立开发者的极简工具箱</span>
+                <span class="popular-meta">1.5k 阅读 · 前端</span>
+              </span>
+            </a>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-lead reveal in-view">
+          <p class="eyebrow">保持联系</p>
+          <h2 class="footer-title">如果你也喜欢，<br>安静而认真的事物。</h2>
+          <a class="footer-mail" href="mailto:hello@linshen.me">
+            hello@linshen.me
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+          </a>
+        </div>
+
+        <div class="footer-links reveal in-view" style="--delay: .08s">
+          <nav class="footer-col" aria-label="页脚导航">
+            <h3>导航</h3>
+            <a href="#home">首页</a>
+            <a href="#articles">文章</a>
+            <a href="#about">关于</a>
+          </nav>
+          <div class="footer-col">
+            <h3>找到我</h3>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="mailto:hello@linshen.me">Email</a>
+            <a href="#contact">联系</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span>&nbsp; · 文字与设计</p>
+        <p>以克制与热爱，慢慢构建</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top is-visible" id="toTop" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+  </button>
+
+  <noscript>
+    <style>.reveal { opacity: 1; }</style>
+  </noscript>
+
+  <script src="#"></script>
+
+
+
+</body></html>
