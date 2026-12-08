@@ -15,27 +15,23 @@
       --line: rgba(58, 140, 255, 0.18);
       --glow: rgba(58, 140, 255, 0.35);
     }
-
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
-
     body {
       min-height: 100vh;
       font-family: "Microsoft Yahei", "PingFang SC", "Segoe UI", sans-serif;
       color: var(--text);
-      background:
-        linear-gradient(135deg, #ffffff 0%, var(--bg) 45%, var(--bg-soft) 100%);
+      background: linear-gradient(135deg, #ffffff 0%, var(--bg) 45%, var(--bg-soft) 100%);
       overflow: hidden;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-
-    /* 网格背景 */
+    /* 网格 */
     .grid-bg {
       position: absolute;
       inset: 0;
@@ -44,22 +40,11 @@
         linear-gradient(var(--line) 1px, transparent 1px),
         linear-gradient(90deg, var(--line) 1px, transparent 1px);
       background-size: 48px 48px;
-      mask-image: radial-gradient(
-        ellipse at center,
-        rgba(0, 0, 0, 0.55) 40%,
-        rgba(0, 0, 0, 0.08) 72%,
-        transparent 100%
-      );
-      -webkit-mask-image: radial-gradient(
-        ellipse at center,
-        rgba(0, 0, 0, 0.55) 40%,
-        rgba(0, 0, 0, 0.08) 72%,
-        transparent 100%
-      );
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.55) 40%, rgba(0,0,0,0.08) 72%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.55) 40%, rgba(0,0,0,0.08) 72%, transparent 100%);
       pointer-events: none;
     }
-
-    /* 柔和光晕 */
+    /* 浮动光晕 */
     .glow-orbs {
       position: absolute;
       inset: 0;
@@ -67,7 +52,6 @@
       overflow: hidden;
       pointer-events: none;
     }
-
     .orb {
       position: absolute;
       border-radius: 50%;
@@ -76,7 +60,6 @@
       background: radial-gradient(circle, var(--accent-soft), transparent 65%);
       animation: float 18s ease-in-out infinite;
     }
-
     .orb:nth-child(1) {
       width: 420px;
       height: 420px;
@@ -84,7 +67,6 @@
       left: -140px;
       animation-delay: 0s;
     }
-
     .orb:nth-child(2) {
       width: 480px;
       height: 480px;
@@ -92,7 +74,6 @@
       right: -180px;
       animation-delay: 6s;
     }
-
     .orb:nth-child(3) {
       width: 340px;
       height: 340px;
@@ -100,64 +81,47 @@
       right: 8%;
       animation-delay: 12s;
     }
-
     @keyframes float {
-      0%, 100% {
-        transform: translate(0, 0) scale(1);
-      }
-      33% {
-        transform: translate(25px, -20px) scale(1.06);
-      }
-      66% {
-        transform: translate(-18px, 16px) scale(0.94);
-      }
+      0%,100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(25px,-20px) scale(1.06); }
+      66% { transform: translate(-18px,16px) scale(0.94); }
     }
-
-    /* 主内容 */
     .content-wrap {
       position: relative;
       z-index: 2;
       text-align: center;
       padding: 32px 24px;
       width: 100%;
-      max-width: 560px;
+      max-width: 600px;
     }
-
     h1 {
-      font-size: 40px;
+      font-size: 42px;
       font-weight: 700;
       letter-spacing: 1px;
       margin-bottom: 16px;
-      color: var(--text);
     }
-
     .highlight {
       color: var(--accent);
       text-shadow: 0 0 18px var(--glow);
     }
-
     .blink-dot {
       animation: blink 1.3s infinite;
       color: var(--accent);
     }
-
     @keyframes blink {
-      0%, 100% { opacity: 1; }
+      0%,100% { opacity: 1; }
       50% { opacity: 0.25; }
     }
-
     .desc {
-      font-size: 17px;
+      font-size: 18px;
       color: var(--muted);
       line-height: 1.8;
       margin-bottom: 28px;
     }
-
     /* 进度条 */
     .progress-area {
       margin-bottom: 36px;
     }
-
     .progress-label {
       display: flex;
       justify-content: space-between;
@@ -165,18 +129,14 @@
       color: var(--muted);
       margin-bottom: 10px;
     }
-
     .progress-bar-wrap {
       height: 12px;
-      background: rgba(255, 255, 255, 0.7);
-      border: 1px solid rgba(58, 140, 255, 0.25);
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(58,140,255,0.25);
       border-radius: 999px;
       overflow: hidden;
-      box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, 0.6),
-        0 6px 18px rgba(58, 140, 255, 0.18);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6), 0 6px 18px rgba(58,140,255,0.18);
     }
-
     .progress-fill {
       width: 0%;
       height: 100%;
@@ -185,8 +145,6 @@
       box-shadow: 0 0 14px var(--glow);
       transition: width 0.25s ease;
     }
-
-    /* 标签 */
     .tag-list {
       display: flex;
       gap: 10px;
@@ -194,40 +152,43 @@
       justify-content: center;
       margin-bottom: 40px;
     }
-
     .tag {
-      border: 1px solid rgba(58, 140, 255, 0.4);
+      border: 1px solid rgba(58,140,255,0.4);
       border-radius: 999px;
       padding: 7px 14px;
       font-size: 13px;
       color: var(--accent);
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255,255,255,0.55);
       backdrop-filter: blur(6px);
     }
-
     footer {
       font-size: 13px;
       color: var(--muted);
       letter-spacing: 1px;
     }
-
-    /* 移动端适配 */
+    /* 响应式分段 */
+    /* 手机 */
     @media (max-width: 640px) {
-      h1 {
-        font-size: 30px;
-      }
-
-      .desc {
-        font-size: 15px;
-      }
-
-      .grid-bg {
-        background-size: 34px 34px;
-      }
+      h1 { font-size: 28px; }
+      .desc { font-size: 15px; }
+      .grid-bg { background-size: 32px 32px; }
+      .orb { filter: blur(70px); }
+      .tag-list { gap: 6px; }
+      .tag { padding: 5px 10px; }
+    }
+    /* 平板 */
+    @media (min-width: 641px) and (max-width: 1024px) {
+      h1 { font-size: 34px; }
+      .desc { font-size: 16px; }
+      .grid-bg { background-size: 42px 42px; }
+    }
+    /* 电脑 */
+    @media (min-width: 1025px) {
+      h1 { font-size: 44px; }
+      .content-wrap { max-width: 620px; }
     }
   </style>
 </head>
-
 <body>
   <div class="grid-bg"></div>
   <div class="glow-orbs">
@@ -242,9 +203,8 @@
       角色绑定
       <span class="blink-dot">…</span>
     </h1>
-
     <div class="desc">
-      三头八臂 · 高级骨骼驱动 · 角色绑定<br />
+      三头八臂 · 高级骨骼驱动 · 角色绑定<br>
       正在精工搭建，即将发布
     </div>
 
@@ -274,7 +234,6 @@
     const pctText = document.getElementById("percent");
     let now = 0;
     const speed = 35;
-
     function animateProgress() {
       if (now < target) {
         now++;
@@ -283,7 +242,6 @@
         setTimeout(animateProgress, speed);
       }
     }
-
     animateProgress();
   </script>
 </body>
